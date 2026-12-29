@@ -521,7 +521,7 @@ export default class HanjutvSource extends BaseSource {
   async warmupMobileIdentity(headers, bypassCache = false) {
     try {
       const resp = await httpGet(`${this.appHost}/api/common/configs`, {
-        headers, timeout: 3000, retries: 0, bypassCache,
+        headers, timeout: 10000, retries: 0, bypassCache,
       });
       const data = resp?.data;
       if (data?.rescode !== 0 || !data.globalConfigs || typeof data.globalConfigs !== "object"
