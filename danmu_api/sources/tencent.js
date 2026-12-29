@@ -840,7 +840,7 @@ export default class TencentSource extends BaseSource {
       const infoUrl = `https://vv.video.qq.com/getinfo?vids=${encodeURIComponent(vid)}&platform=101001&charge=0&otype=json&defn=shd&defaultfmt=auto&defnpayver=0&spsrt=1`;
       const res = await httpGet(infoUrl, {
         // 时长是可选信息，超时后直接回落到分片边界，避免拖慢弹幕请求
-        timeout: 3000,
+        timeout: 10000,
         headers: {
           "Content-Type": "application/json",
           'Origin': 'https://v.qq.com',
