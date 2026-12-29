@@ -452,7 +452,7 @@ export default class RenrenSource extends BaseSource {
 
       const url = `https://${this.API_CONFIG.TV_HOST}${path}?${queryString}`;
 
-      const resp = await httpGet(url, { headers, timeout: 3000, signal });
+      const resp = await httpGet(url, { headers, timeout: 10000, signal });
 
       if (!resp.data || resp.data.code !== "0000") {
         log("info", `[renren] TV搜索接口异常: code=${resp?.data?.code}, msg=${resp?.data?.msg}`);
@@ -505,7 +505,7 @@ export default class RenrenSource extends BaseSource {
       const queryString = sortedQueryString(params);
       const url = `https://${this.API_CONFIG.MAC_HOST}${path}?${queryString}`;
 
-      const resp = await httpGet(url, { headers, timeout: 3000, signal });
+      const resp = await httpGet(url, { headers, timeout: 10000, signal });
       if (!resp.data || resp.data.code !== "0000") {
         log("info", `[renren] Mac端搜索接口异常: code=${resp?.data?.code}`);
         return null;
@@ -556,7 +556,7 @@ export default class RenrenSource extends BaseSource {
       const queryString = sortedQueryString(params);
       const headers = this.buildWinHeaders();
 
-      const resp = await httpGet(`${url}?${queryString}`, { headers, timeout: 3000, signal });
+      const resp = await httpGet(`${url}?${queryString}`, { headers, timeout: 10000, signal });
       if (!resp.data || resp.data.code !== "0000") {
         log("info", `[renren] Win端搜索接口异常: code=${resp?.data?.code}`);
         return null;
@@ -946,7 +946,7 @@ export default class RenrenSource extends BaseSource {
       // 请求发往目标网关
       const url = `https://${targetHost}${path}?${queryString}`;
 
-      const resp = await httpGet(url, { headers, timeout: 3000, signal });
+      const resp = await httpGet(url, { headers, timeout: 10000, signal });
 
       // 1. 基础网络或数据校验
       if (!resp || !resp.data) {
